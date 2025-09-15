@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        console.log('got')
+        async function getWeather(city) {
+  const apiKey = "bf959e32ab62c6940dffcbff45bdaffa";
+  const url = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${apiKey}&units=metric`;
+
+  try {
+    // 1️⃣ Fetch data from API
+    const res = await fetch(url);
+
+    // 2️⃣ If server says error (like 404 city not found)
+    if (!res.ok) throw new Error("City not found");
+
+    // 3️⃣ Convert to JSON
+    const data = await res.json();
+
+    // 4️⃣ Use the result
+    console.log(`🌍 ${data.name}`);
+    console.log(`🌡️ Temp: ${data.main.temp}°C`);
+    console.log(`☁️ Weather: ${data.weather[0].description}`);
+  } catch (err) {
+    // 5️⃣ If anything fails
+    console.error("Error:", err.message);
+  }
+}
+
+getWeather("London");
+
+    </script>
+</body>
+</html>

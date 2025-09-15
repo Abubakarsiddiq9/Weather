@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather</title>
+    <link rel="stylesheet" href="MainStyle.css">
+</head>
+<body>
+    <div class="mainBody">
+        <div class="searchBody">
+            <input type="text" placeholder="Search City" id="cityName">
+        </div>
+        <div class="imageBody">
+            <img src="weatherimg.png" alt="">
+        </div>
+        <div class="tempBody">
+            0
+        </div>
+        <div class="cityBody">
+            -
+        </div>
+        <div class="bottom">
+            <div class="humidity">
+                <img src="humidity.jpeg" alt="">
+                <div>
+                <p style="font-weight: bold;" class="humidityTxt">-%</p>
+                <p>humidity</p>
+                </div>
+            </div>
+            <div class="windSpeed">
+                <img src="windSpeed.jpeg" alt="">
+                <div>
+                    <p class="windSpeedTxt" style="font-weight: bold;">- km/h</p>
+                    <p>Wind Speed</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script>
+        console.log("hy there")
+        let cityName=document.getElementById("cityName");
+        let tempBody=document.querySelector('.tempBody')
+        let cityBody=document.querySelector('.cityBody')
+        let temhumidityTxt=document.querySelector('.humidityTxt')
+        let windSpeedTxt=document.querySelector('.windSpeedTxt')
+
+
+        cityName.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+            showWeather(cityName.value);
+            }
+        });
+        async function showWeather(ctName){
+            console.log("got cy",ctName)
+            let APIkey='bf959e32ab62c6940dffcbff45bdaffa';
+            let URLapi=`https://api.openweathermap.org/data/2.5/weather?q=${ctName}&appid=${APIkey}&units=metric`;
+            try{
+            let resp= await fetch(URLapi);
+            let data= await resp.json();
+            if(data.cod!==200){
+                console.log('err 200', data.message)
+            }
+            console.log(data.main.temp);
+            tempBody.innerText=data.main.temp+'°C';
+            console.log(data.name);
+            cityBody.innerText=data.name;
+            console.log(data.main.humidity);
+            temhumidityTxt.innerText=data.main.humidity+'%';
+            console.log(data.wind.speed);
+            windSpeedTxt.innerText=data.wind.speed+'km/h';
+            }catch(err){
+                alert("Enter a valid city name");
+                tempBody.innerText="-";
+                cityBody.innerText="Error"
+                temhumidityTxt.innerText="-";
+                windSpeedTxt.innerText="-";
+            }
+
+        }
+    </script>
+</body>
+</html>

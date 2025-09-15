@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let ct1='hyderabad';
+        let ct2='khammam';
+        const APIkey="bf959e32ab62c6940dffcbff45bdaffa";
+        console.log("got 1st")
+        async function weatherCity(ctName) {
+            const url=`https://api.openweathermap.org/data/2.5/weather?q=${ctName}&appid=${APIkey}&units=metric`;
+            try{
+                const resp= await fetch(url);
+                if(!resp.ok)throw new Error("City not found")
+                const data=await resp.json();
+                console.log(`${data.name}`)
+                console.log(`${data.main.temp}`)
+                console.log(`${data.weather[0].description}`)
+            }catch (err){
+                console.error("err",err.message)
+            }
+        }
+        weatherCity(ct1);
+        async function secondcity(ctName) {
+            const url2=`https://api.openweathermap.org/data/2.5/weather?q=${ctName}&appid=${APIkey}&units=metric`;
+            try{
+                const resp2= await fetch(url2)
+                const data=await resp2.json();
+                console.log('got 2nd')
+                console.log(`🌍 ${data.name}`);
+                console.log(`🌡️ Temp: ${data.main.temp}°C`);
+                console.log(`☁️ Weather: ${data.weather[0].description}`);
+            }catch (err){
+                console.error("error",err.message);
+            }
+        }
+        secondcity(ct2);
+    </script>
+</body>
+</html>
